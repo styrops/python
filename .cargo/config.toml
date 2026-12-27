@@ -1,0 +1,4 @@
+# The library is part of the program. This is only what it says about where a
+# module came from, which would be a folder on the computer that built it.
+[env]
+win_lib_path = "/usr/lib/python"

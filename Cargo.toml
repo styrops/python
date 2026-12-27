@@ -1,0 +1,20 @@
+[package]
+name = "python"
+version = "0.0.1"
+edition = "2024"
+license = "MIT"
+description = "Python for the cells of cellsh"
+
+[dependencies]
+# Nothing here can open a connection. Requests go out through the membrane.
+cellsh-cell = { path = "../cellsh/sdk/cell" }
+# Its published version has the standard library without the tests of it.
+rustpython = { version = "0.6.0", default-features = false, features = ["freeze-stdlib", "stdlib", "stdio", "importlib", "host_env"] }
+rustpython-vm = { version = "0.6.0", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
